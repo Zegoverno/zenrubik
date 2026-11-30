@@ -1,6 +1,6 @@
 {
   "name": "zenrubiks",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A 3x3 cube to play: smooth turns, orbit with touch or mouse, explicit face controls. A standalone HTML file and a zenbot Games plugin.",
   "license": "MIT",
   "type": "module",
