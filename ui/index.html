@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>zenrubiks</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<div class="app" id="app">
+  <section class="stage" aria-label="The cube">
+    <div class="view" id="view" tabindex="0" role="group"
+         aria-label="3D cube. Tap a face to select it. Drag to rotate the view."></div>
+    <figure class="opposite" id="opposite" hidden><div id="opposite-view"></div><figcaption>Opposite view</figcaption></figure>
+    <p class="turn-cue" id="turn-cue" role="status" hidden></p>
+    <p class="nogl" id="nogl" hidden>This browser can't draw 3D (WebGL is off). The cube needs it.</p>
+    <div class="tools">
+      <button type="button" class="chip-btn" id="center-corner" aria-keyshortcuts="C" title="Center the nearest cube corner (C)">Center corner <kbd aria-hidden="true">C</kbd></button>
+      <button type="button" class="chip-btn" id="view-reset" aria-keyshortcuts="V" title="Back to the starting view (V)">Reset view <kbd aria-hidden="true">V</kbd></button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Controls">
+    <h1 class="title">Cube</h1>
+    <div class="score">
+      <div class="count"><output id="moves" aria-label="Moves">0</output><span>moves</span></div>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn primary" id="scramble" aria-keyshortcuts="S">Scramble<span class="twist-keys" aria-hidden="true"><kbd>S</kbd></span></button>
+      <button type="button" class="btn" id="undo" aria-keyshortcuts="Control+Z Meta+Z" title="Undo (Ctrl+Z or Cmd+Z)">Undo<span class="twist-keys" aria-hidden="true"><kbd id="undo-key">Ctrl+Z</kbd></span></button>
+      <button type="button" class="btn" id="reset" aria-keyshortcuts="Shift+R" title="Back to a solved cube (Shift+R)">Reset<span class="twist-keys" aria-hidden="true"><kbd>Shift+R</kbd></span></button>
+    </div>
+
+    <div class="quick" role="group" aria-label="Turn the selected face">
+      <div class="quick-turns">
+        <button type="button" class="turn" id="quick-ccw" title="Counterclockwise">↺ Counter</button>
+        <button type="button" class="turn" id="quick-cw" title="Clockwise">↻ Clockwise</button>
+      </div>
+    </div>
+    <div class="number-pad" id="number-pad" role="group" aria-label="3D face map with letter and numpad shortcuts" title="Shift + Up or Right: next face. Shift + Down or Left: previous face."></div>
+    <details class="guide" id="guide">
+      <summary id="guide-heading">Learn · White cross</summary>
+      <div class="guide-body">
+        <ol class="guide-stages" id="guide-stages" aria-label="Lesson stages"></ol>
+        <p id="guide-goal"></p>
+        <label for="guide-mode">Method</label>
+        <select id="guide-mode">
+          <option value="piece">Beginner</option>
+          <option value="shortest">Fewer turns</option>
+        </select>
+        <div id="guide-progress" aria-live="polite"></div>
+        <p id="guide-target"></p>
+        <p id="guide-clue" hidden></p>
+        <p id="guide-result" hidden></p>
+        <div id="guide-sequence" aria-label="Suggested key sequence"></div>
+        <p id="guide-instruction" aria-live="polite"></p>
+        <div class="guide-actions">
+          <button type="button" class="btn guide-hint" id="guide-hint" hidden>Show a clue</button>
+          <button type="button" class="btn" id="guide-next" hidden>Play next move</button>
+        </div>
+      </div>
+    </details>
+  </section>
+</div>
+<script type="module">/*JS*/</script>
+</body>
+</html>
